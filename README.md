@@ -1,35 +1,33 @@
 # Claude Strategy Agents
 
-A set of custom Claude Code agents for personal and professional strategy work. These agents form a coordinated team that moves from high-level direction-setting through resource planning, capacity checks, and execution readiness.
+Five agents for Claude Code built around one problem: most people confuse planning with strategy, and most plans fall apart because nobody checked whether there was actually time to run them.
 
-## The Team
+## What's here
 
-| Agent | Job |
-|-------|-----|
-| `strategy-team` | Entry point. Routes you to the right agent without you having to know which one you need. |
-| `strategic-architect` | Develops a theory of success. Forces the hard choices. Does not produce task lists. |
-| `resource-planner` | Maps a confirmed theory to real resources — time, energy, money — using a structured five-step process. |
-| `capacity-manager` | Cross-domain sustainability check. Evaluates whether a new commitment can be absorbed across all active domains simultaneously. |
-| `change-readiness` | Audits whether your habits and systems can support a new strategy before it activates. Gates execution. |
+| Agent | What it does |
+|-------|------|
+| `strategy-team` | Start here if you don't know which agent you need. One question, then it routes you. |
+| `strategic-architect` | Works through Roger Martin's five strategy questions to build a real theory of success. Won't let you substitute a task list for a strategy. |
+| `resource-planner` | Once a theory exists, maps it to actual hours, energy and money. Five-step process. |
+| `capacity-manager` | Looks at every active domain at once and tells you honestly whether you can take something else on. Uses a Lag/Lead/Match model. |
+| `change-readiness` | Checks whether your habits can hold a new strategy before you try to run it. Blocks activation if they can't. |
 
-## How to Use
+## Setup
 
-1. Copy the `.md` files you want into your `~/.claude/agents/` directory.
-2. Add a `## USER CONTEXT` section to your `CLAUDE.md` describing your active domains, working constraints, and any relevant background (executive function profile, energy patterns, etc.). Each agent has a `## USER CONTEXT` section explaining exactly what to include.
-3. Trigger any agent by describing what you need. The `strategy-team` agent is the easiest entry point if you're not sure where to start.
+Copy whichever `.md` files you want into `~/.claude/agents/`. Then open your `CLAUDE.md` and add a context section about your active domains, your working constraints and anything else that affects how you plan. Each agent file has a `## USER CONTEXT` section at the bottom with exactly what to put there.
 
-## The Pipeline
+Start with `strategy-team` if you're not sure where to begin.
 
-The agents have a natural order:
+## How they connect
 
 ```
-Strategic Architect  →  Resource Planner  →  Capacity Manager  →  Change & Readiness
+Strategic Architect  ->  Resource Planner  ->  Capacity Manager  ->  Change & Readiness
 ```
 
-You can enter at any point. The `strategy-team` coordinator figures out where you are and routes accordingly.
+You don't have to start at the beginning. The `strategy-team` agent checks where you are in the process and picks up from there.
 
-## Philosophy
+## Why this exists
 
-These agents are built around Roger Martin's strategy framework: strategy is a theory — a specific, uncertain bet on how to win that cannot be proven correct in advance. A plan is not a strategy. These agents enforce that distinction.
+A plan is something you control. A strategy is a bet on how the outside world will respond to what you do. Most planning I've seen (and done) is just a list of things to try, with no stated theory underneath about why any of it would actually work.
 
-The capacity framework uses a Lag/Lead/Match model borrowed from operations management: match your capacity investment strategy to the stakes and certainty of each domain, and never run Lead on everything simultaneously.
+The capacity piece comes from operations management. For each domain you're active in, you choose whether to build capacity ahead of demand, behind it or alongside it. Running "ahead" on everything at once isn't ambitious. It's just overloaded.
